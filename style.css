@@ -20,9 +20,46 @@
 body {
     font-family: 'Poppins', sans-serif;
     line-height: 1.6;
-    background: var(--background-light);
+    background: linear-gradient(to bottom, #000000, #1a1a1a);
     color: var(--text-light);
     overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Partículas de fundo */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(138, 43, 226, 0.2);
+    border-radius: 50%;
+    animation: float linear infinite;
+    top: -10px;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
 }
 
 header {
@@ -31,6 +68,7 @@ header {
     padding: 3rem 0;
     position: relative;
     overflow: hidden;
+    box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
 }
 
 header::before {
@@ -59,9 +97,32 @@ header::before {
     border: 5px solid rgba(255, 255, 255, 0.3);
     margin-bottom: 1.5rem;
     object-fit: cover;
-    box-shadow: var(--card-shadow);
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
     transition: var(--transition);
     animation: profilePicAnimation 1s ease-out;
+    position: relative;
+}
+
+.profile-pic::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, transparent, rgba(138, 43, 226, 0.5));
+    z-index: -1;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .profile-pic:hover {
@@ -131,6 +192,56 @@ h2::after {
     box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
 }
 
+/* Sobre Mim Section */
+.about {
+    margin-bottom: 4rem;
+}
+
+.about-content {
+    background: rgba(26, 26, 26, 0.9);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(138, 43, 226, 0.2);
+    margin: 0 1rem;
+}
+
+.about-text {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.about-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(138, 43, 226, 0.2);
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.detail-label {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.detail-value {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Skills Section */
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -143,57 +254,47 @@ h2::after {
     padding: 2rem;
     border-radius: 15px;
     box-shadow: var(--card-shadow);
-    transition: var(--transition);
+    transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(138, 43, 226, 0.2);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
 }
 
 .skill-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 15px 30px rgba(138, 43, 226, 0.3);
+    border-color: rgba(138, 43, 226, 0.5);
 }
 
-.skill-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: var(--secondary-color);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: var(--transition);
+.skill-icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
 }
 
-.skill-card:hover::before {
-    transform: scaleX(1);
+.skill-card:hover .skill-icon {
+    transform: scale(1.1);
+    color: var(--secondary-color);
 }
 
 .skill-card h3 {
     font-size: 1.4rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.5rem;
     color: var(--text-light);
     text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
 }
 
-.progress-bar {
-    background: rgba(138, 43, 226, 0.1);
-    height: 12px;
-    border-radius: 6px;
-    overflow: hidden;
-    margin-top: 1rem;
-    border: 1px solid rgba(138, 43, 226, 0.3);
-}
-
-.progress {
-    background: linear-gradient(90deg, #8A2BE2, #9932CC);
-    height: 100%;
-    border-radius: 6px;
-    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+.skill-card p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    line-height: 1.6;
 }
 
 .projects-grid {
@@ -227,6 +328,8 @@ footer::before {
     display: flex;
     justify-content: center;
     gap: 1.5rem;
+    flex-wrap: wrap;
+    padding: 0 1rem;
 }
 
 .social-links a {
@@ -240,6 +343,13 @@ footer::before {
     overflow: hidden;
     z-index: 1;
     box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.social-links a i {
+    font-size: 1.2rem;
 }
 
 .social-links a::before {
@@ -288,7 +398,7 @@ footer::before {
 /* Responsive Design */
 @media (max-width: 768px) {
     h1 {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
     }
 
     .profile-pic {
@@ -309,6 +419,58 @@ footer::before {
 
     .social-links a {
         width: 200px;
+    }
+
+    .about-content {
+        margin: 0;
+        padding: 1.5rem;
+    }
+
+    .about-details {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .skill-card {
+        padding: 1.5rem;
+    }
+
+    body {
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .detail-item {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .about-text p {
+        font-size: 1rem;
+    }
+
+    .skill-card {
+        padding: 1.25rem;
+    }
+}
+
+/* Melhorias para touch */
+@media (hover: none) {
+    .skill-card:hover {
+        transform: none;
+    }
+
+    .social-links a {
+        padding: 1rem 2rem;
     }
 }
 
